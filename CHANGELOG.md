@@ -4,6 +4,16 @@ All notable changes to Navisworks MCP. Newest first.
 
 ## [Unreleased]
 
+### Added
+- **`NavisworksMcp-Setup.exe`**: self-contained single-file installer with the plugin bundle embedded; double-click to install, `/uninstall` to remove. `Install.cmd` / `Uninstall.cmd` stay as the fallback for managed PCs where Defender ASR blocks new unsigned `.exe` files.
+
+### Changed
+- The setup DLL run by `Install.cmd` now also has the bundle embedded; the release no longer contains `NavisworksMcp.bundle.zip`.
+- Folder layout: working files in `src/` (the bundle template moved from `bundle/` to `src/Bundle/`); `build.ps1` writes everything to `release/` (`installer/`, `server/`, the zip) instead of `artifacts/`.
+
+### Removed
+- The test project and the GitHub Actions workflow that ran it.
+
 ### Still to verify
 - Ribbon in Navisworks 2026 and 2027: labels, panel titles, Help opens the manual in the browser.
 - `Install.cmd` and `Uninstall.cmd` on a PC with Navisworks closed.

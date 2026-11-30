@@ -7,7 +7,7 @@ run and manage clash tests, take screenshots, create sets and viewpoints, and mo
 - **Local clients** on the same PC (stdio): GitHub Copilot in VS Code, Visual Studio and the Copilot CLI, Claude Code, or any MCP client that can start a local server.
 - **Remote clients** (Streamable HTTP + API key, through a Dev Tunnel): cloud agents such as Microsoft Copilot Studio.
 
-**End users:** download the release zip, run `Install.cmd`, and read the [manual](src/Setup/Manual.html). The manual covers installation, connecting clients, every ribbon button, settings, permissions and troubleshooting. It also opens from **AI / MCP > Help** in Navisworks.
+**End users:** download the release zip, run `NavisworksMcp-Setup.exe` (or `Install.cmd` if Windows blocks the `.exe`), and read the [manual](src/Setup/Manual.html). The manual covers installation, connecting clients, every ribbon button, settings, permissions and troubleshooting. It also opens from **AI / MCP > Help** in Navisworks.
 
 ```
 Local AI client ── stdio ─────────┐
@@ -30,13 +30,15 @@ The folders follow the path of one request, from the AI client to Navisworks and
 AI client ─► Server/Tools ─► Server/NavisworksConnection ═ pipe ═► Plugin/Pipe ─► Plugin/CommandHandlers ─► Plugin/NavisworksApi ─► Navisworks
 ```
 
+Working files are in `src/`; everything `build.ps1` produces goes to `release/` (not in git).
+
 ```
 navisworks-mcp/
-├─ build.ps1                     Builds plugin (2026 + 2027), server and installer, runs the tests
-├─ bundle/                       Template for the Autodesk .bundle folder
-│  ├─ PackageContents.xml        Tells Navisworks which DLL to load for 2026 (v23) and 2027 (v24)
-│  └─ en-US/                     Ribbon layout (NavisworksMcp_Ribbon.xaml) and icons
-├─ src/
+├─ build.ps1                     Builds src/ into release/
+├─ src/                          ── working files ──
+│  ├─ Bundle/                    Template for the Autodesk .bundle folder
+│  │  ├─ PackageContents.xml     Tells Navisworks which DLL to load for 2026 (v23) and 2027 (v24)
+│  │  └─ en-US/                  Ribbon layout (NavisworksMcp_Ribbon.xaml) and icons
 │  ├─ Shared/Protocol.cs         Contract between server and plugin: command names, pipe name, permission levels
 │  ├─ Server/                    MCP server (.NET 8)
 │  │  ├─ Program.cs              Entry point: --stdio (local clients) or HTTP (remote clients)
@@ -54,9 +56,12 @@ navisworks-mcp/
 │  │  ├─ McpServer/              Starts the HTTP server + Dev Tunnel; discovery file for this instance
 │  │  ├─ Configuration/          Settings (permissions, port, API key, tunnel id)
 │  │  └─ UI/                     Settings dialog and Activity panel
-│  └─ Setup/                     Installer: Install.cmd / Uninstall.cmd run the setup with dotnet.exe;
+│  └─ Setup/                     Installer (NavisworksMcp-Setup.exe, or Install.cmd / Uninstall.cmd via dotnet.exe);
 │                                Manual.html is the end-user manual (shipped in the release and the bundle)
-└─ tests/                        Runs the real server against a fake plugin (no Navisworks needed)
+└─ release/                      ── build output (not in git) ──
+   ├─ installer/                 What end users get
+   ├─ server/                    The MCP server only
+   └─ NavisworksMcp-<version>.zip
 ```
 
 **Adding a tool** always touches the same three places:
@@ -64,27 +69,27 @@ navisworks-mcp/
 2. `src/Plugin/CommandHandlers/<Area>Commands.cs`: register it with a permission level and implement it.
 3. `src/Server/Tools/<Area>Tools.cs`: expose it as an MCP tool with a description.
 
-Then add a test in `tests/` and describe the tool in `src/Setup/Manual.html` if users need to know about it.
+Then describe the tool in `src/Setup/Manual.html` if users need to know about it.
 
 ## Build
 
 Requirements: Navisworks Manage 2026 and/or 2027 installed (the plugin references its API DLLs), the .NET 8 SDK, and the ASP.NET Core Runtime 8 x64 to run the server.
 
 ```powershell
-.\build.ps1                  # plugin (2026 + 2027), server, tests, installer
+.\build.ps1                  # plugin (2026 + 2027), server, installer
 .\build.ps1 -Versions 2027   # only one Navisworks version
-.\build.ps1 -Install         # also copies the bundle to %APPDATA%\Autodesk\ApplicationPlugins (close Navisworks first)
+.\build.ps1 -Install         # also installs the plugin to %APPDATA%\Autodesk\ApplicationPlugins (close Navisworks first)
 ```
 
-Output in `artifacts\`:
+Output in `release\` (rebuilt from scratch on every run):
 
 | Path | Content |
 |---|---|
-| `NavisworksMcp.bundle\` | The Autodesk bundle: plugin per version, server, `Manual.html` |
-| `release\` | What end users get: `Install.cmd`, `Uninstall.cmd`, `Manual.html`, `setup\`, `NavisworksMcp.bundle.zip` |
-| `NavisworksMcp-<version>.zip` | `release\` zipped, ready to attach to a GitHub release |
+| `installer\` | What end users get: `NavisworksMcp-Setup.exe`, `Install.cmd`, `Uninstall.cmd`, `Manual.html`, `setup\` |
+| `server\` | The MCP server only (`NavisworksMcp.Server.dll`, run with `dotnet`). It needs the plugin running in Navisworks. |
+| `NavisworksMcp-<version>.zip` | `installer\` zipped, ready to attach to a GitHub release |
 
-The server and the setup are framework-dependent DLLs started by `dotnet.exe`, not `.exe` files. Managed Windows PCs often block newly built unsigned executables (AppLocker, the Defender ASR rule *"Block executable files unless they meet a prevalence, age, or trusted list criterion"*), while the Microsoft-signed `dotnet.exe` is allowed.
+`NavisworksMcp-Setup.exe` is a self-contained single file (no .NET needed to run it) with the plugin bundle embedded. Managed Windows PCs often block newly built unsigned executables (AppLocker, the Defender ASR rule *"Block executable files unless they meet a prevalence, age, or trusted list criterion"*). `Install.cmd` is the fallback for them: it runs the same setup as a framework-dependent DLL with the Microsoft-signed `dotnet.exe`, which is allowed. The MCP server always runs that way.
 
 To use a development build with Claude Code:
 
@@ -92,16 +97,10 @@ To use a development build with Claude Code:
 claude mcp add navisworks -- dotnet "%APPDATA%\Autodesk\ApplicationPlugins\NavisworksMcp.bundle\Contents\Server\NavisworksMcp.Server.dll" --stdio
 ```
 
-## Tests
+To try the server with the MCP Inspector:
 
 ```powershell
-dotnet test tests\NavisworksMcp.Tests
-```
-
-The tests run the real server (stdio and HTTP) against a fake plugin on a named pipe, so they need no Navisworks. CI runs them on every push and pull request. For manual testing:
-
-```powershell
-npx @modelcontextprotocol/inspector dotnet artifacts\NavisworksMcp.bundle\Contents\Server\NavisworksMcp.Server.dll --stdio
+npx @modelcontextprotocol/inspector dotnet release\server\NavisworksMcp.Server.dll --stdio
 ```
 
 ## Tools
@@ -125,9 +124,9 @@ Every call is checked against the permission level of the client (Read, Interact
 
 ## Contributing
 
-Issues and pull requests are welcome. Follow the three steps under *Repository layout* to add a tool, add a test, and note the change in `CHANGELOG.md`.
+Issues and pull requests are welcome. Follow the three steps under *Repository layout* to add a tool, and note the change in `CHANGELOG.md`.
 
-Do not commit model files, screenshots, clash reports, or names and properties from real projects. Use neutral examples in tests and docs.
+Do not commit model files, screenshots, clash reports, or names and properties from real projects. Use neutral examples in docs.
 
 ## License
 

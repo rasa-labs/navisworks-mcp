@@ -1,10 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    Installer, started by Install.cmd as "dotnet NavisworksMcp.Setup.dll".
-    No .exe on purpose: Defender ASR rules on managed PCs ("block executable files unless they meet a prevalence, age,
-    or trusted list criterion") block new unsigned .exe files; dotnet.exe from Program Files is allowed.
-    Reads ..\NavisworksMcp.bundle.zip, which build.ps1 puts next to the setup folder in artifacts\release.
+    Installer, with the plugin bundle embedded (build.ps1 zips it and passes the path as -p:BundleZip=...). Published twice:
+    - NavisworksMcp-Setup.exe (-p:SetupExe=true): one self-contained file, double-click to install.
+    - NavisworksMcp.Setup.dll: started by Install.cmd as "dotnet NavisworksMcp.Setup.dll". Fallback for managed PCs whose
+      Defender ASR rule ("block executable files unless they meet a prevalence, age, or trusted list criterion") blocks
+      new unsigned .exe files; dotnet.exe from Program Files is allowed.
   -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -16,14 +17,27 @@
     <Version>0.1.0</Version>
     <Product>Navisworks MCP</Product>
     <Description>Installs the Navisworks MCP plugin and registers it with local AI clients</Description>
-    <UseAppHost>false</UseAppHost>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <DebugType>none</DebugType>
     <InvariantGlobalization>true</InvariantGlobalization>
+    <UseAppHost>false</UseAppHost>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(SetupExe)' == 'true'">
+    <UseAppHost>true</UseAppHost>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="System.Management" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup Condition="Exists('$(BundleZip)')">
+    <EmbeddedResource Include="$(BundleZip)" LogicalName="NavisworksMcp.bundle.zip" />
   </ItemGroup>
 
 </Project>

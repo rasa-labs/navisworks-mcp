@@ -66,8 +66,9 @@ internal static class Program
         Console.WriteLine($"""
             Navisworks MCP {Version} setup
 
-              Install.cmd                 Install for the current user and register AI clients
-              Install.cmd /uninstall      Remove the plugin and the client registrations (same as Uninstall.cmd)
+              NavisworksMcp-Setup.exe             Install for the current user and register AI clients
+              NavisworksMcp-Setup.exe /uninstall  Remove the plugin and the client registrations (same as Uninstall.cmd)
+              Install.cmd [options]               Same as the .exe, for PCs that block new .exe files
               Options:
                 /clients:vscode,visualstudio,copilotcli,claude   Only these clients (default: every one found)
                 /clients:none                                     Do not register any client
@@ -93,10 +94,8 @@ internal static class Program
                   "      Install it with:  winget install Microsoft.DotNet.AspNetCore.8\n" +
                   "      or from https://dotnet.microsoft.com/download/dotnet/8.0 (ASP.NET Core Runtime, Windows x64).");
 
-        var zipPath = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "NavisworksMcp.bundle.zip"));
-        if (!File.Exists(zipPath))
-            throw new FileNotFoundException($"{zipPath} not found. Unzip the whole download into one folder and run Install.cmd from there.");
-        using var zip = File.OpenRead(zipPath);
+        using var zip = Assembly.GetExecutingAssembly().GetManifestResourceStream("NavisworksMcp.bundle.zip")
+            ?? throw new InvalidOperationException("This setup was built without the plugin bundle. Build it with build.ps1.");
 
         if (!StopRunningServers()) return 1;
 
@@ -129,7 +128,7 @@ internal static class Program
         if (clients.Count > 0)
             Info("  - Restart your AI client (" + string.Join(", ", clients.Select(ClientTitle)) + ") so it picks up the 'navisworks' server.");
         Info("  - Ask, for example: \"Get the clash summary\".");
-        Info("  - Manual: AI / MCP > Help in Navisworks, or Manual.html next to Install.cmd.");
+        Info("  - Manual: AI / MCP > Help in Navisworks, or Manual.html next to the setup.");
         if (!runtimeOk) Warn("Install the ASP.NET Core Runtime 8 first (see above).");
         return 0;
     }

@@ -90,7 +90,9 @@
 <ol>
   <li>Close Navisworks.</li>
   <li>Unzip the whole download into a folder (right-click &gt; <i>Extract All</i>).</li>
-  <li>Double-click <b>Install.cmd</b> in that folder.</li>
+  <li>Double-click <b>NavisworksMcp-Setup.exe</b> in that folder.</li>
+  <li>If Windows blocks the <code>.exe</code> (managed PCs often block new, unsigned programs), double-click <b>Install.cmd</b> instead.
+      It does the same, but runs the setup with Microsoft's <code>dotnet.exe</code>, which is allowed.</li>
 </ol>
 <p>No administrator rights are needed; everything is installed for your Windows user only. The setup:</p>
 <ul>
@@ -101,20 +103,21 @@
       Each changed config file is backed up next to it as <code>*.bak</code>.</li>
 </ul>
 <p>Running the setup again updates to the new version. It is safe to repeat.</p>
-<p class="note">There is no <code>.exe</code> on purpose. Managed PCs often block new, unsigned programs. <code>Install.cmd</code> runs the setup with Microsoft's <code>dotnet.exe</code> instead, and the MCP server runs the same way.</p>
+<p class="note">The MCP server itself always runs with Microsoft's <code>dotnet.exe</code>, so it is not affected by the block on new <code>.exe</code> files.</p>
 
 <h3>Setup options</h3>
-<p>From a command prompt in the unzipped folder:</p>
+<p>From a command prompt in the unzipped folder (<code>Install.cmd</code> takes the same options as <code>NavisworksMcp-Setup.exe</code>):</p>
 <table>
   <tr><th>Command</th><th>Effect</th></tr>
-  <tr><td><code>Install.cmd /clients:vscode,claude</code></td><td>Register only these clients. Choose from <code>vscode</code>, <code>visualstudio</code>, <code>copilotcli</code>, <code>claude</code>.</td></tr>
-  <tr><td><code>Install.cmd /clients:none</code></td><td>Install the plugin only; register no client.</td></tr>
-  <tr><td><code>Install.cmd /quiet</code></td><td>No questions and no "press any key" (for scripts).</td></tr>
-  <tr><td><code>Install.cmd /?</code></td><td>Show help.</td></tr>
+  <tr><td><code>NavisworksMcp-Setup.exe /clients:vscode,claude</code></td><td>Register only these clients. Choose from <code>vscode</code>, <code>visualstudio</code>, <code>copilotcli</code>, <code>claude</code>.</td></tr>
+  <tr><td><code>NavisworksMcp-Setup.exe /clients:none</code></td><td>Install the plugin only; register no client.</td></tr>
+  <tr><td><code>NavisworksMcp-Setup.exe /quiet</code></td><td>No questions and no "press any key" (for scripts).</td></tr>
+  <tr><td><code>NavisworksMcp-Setup.exe /uninstall</code></td><td>Uninstall (same as <code>Uninstall.cmd</code>).</td></tr>
+  <tr><td><code>NavisworksMcp-Setup.exe /?</code></td><td>Show help.</td></tr>
 </table>
 
 <h3>Uninstall</h3>
-<p>Close Navisworks and double-click <b>Uninstall.cmd</b>. This removes the plugin and the <b>navisworks</b> entry from the AI clients.
+<p>Close Navisworks and double-click <b>Uninstall.cmd</b> (or run <code>NavisworksMcp-Setup.exe /uninstall</code>). This removes the plugin and the <b>navisworks</b> entry from the AI clients.
 Your settings and API key stay in <code>%APPDATA%\NavisworksMcp</code>; delete that folder to remove them too.</p>
 
 <h2 id="local">4. Connect an AI client on this PC</h2>
@@ -252,12 +255,14 @@ devtunnel port create nw-mcp -p 5310</code></pre>
 <table>
   <tr><th>Problem</th><th>What to do</th></tr>
   <tr><td>"Navisworks is not running, or the plugin is not loaded"</td>
-      <td>Start Navisworks. If it runs but the <b>AI / MCP</b> tab is missing, close Navisworks and run <b>Install.cmd</b> again.</td></tr>
+      <td>Start Navisworks. If it runs but the <b>AI / MCP</b> tab is missing, close Navisworks and run the setup again.</td></tr>
   <tr><td>"Local AI clients are blocked"</td><td>Click <b>AI / MCP &gt; Allow Local</b>.</td></tr>
   <tr><td>"Not allowed: … needs permission …"</td><td>Raise the permission in <b>AI / MCP &gt; Settings</b>.</td></tr>
   <tr><td>The client does not list the navisworks tools</td>
       <td>Restart the client. In VS Code: <kbd>Ctrl+Shift+P</kbd> &gt; <i>MCP: List Servers</i> &gt; navisworks &gt; <i>Show Output</i>. A message about a missing framework means the ASP.NET Core Runtime 8 is not installed.</td></tr>
-  <tr><td>Install.cmd stops because files are in use</td>
+  <tr><td>Windows blocks <code>NavisworksMcp-Setup.exe</code> ("access denied", or a Defender / SmartScreen message)</td>
+      <td>Use <b>Install.cmd</b> in the same folder instead; it installs the same thing.</td></tr>
+  <tr><td>The setup stops because files are in use</td>
       <td>Close Navisworks and the AI clients (VS Code, Visual Studio, Claude Code), then run it again.</td></tr>
   <tr><td>Start shows no public URL</td>
       <td>Check the Tunnel id in Settings, that <code>devtunnel user login</code> was done, and the tunnel log (see <a href="#files">Files</a>).</td></tr>
