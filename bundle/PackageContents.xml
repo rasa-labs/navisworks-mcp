@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ApplicationPackage
+  SchemaVersion="1.0"
+  Name="Navisworks MCP"
+  Description="Connects Navisworks to AI assistants via the Model Context Protocol"
+  Author="Navisworks MCP contributors"
+  AppVersion="0.1.0"
+  ProductType="Application"
+  ProductCode="{26FF2662-D53D-49D0-B3DF-E9C418AE3B0C}">
+
+  <Components Description="Navisworks 2026">
+    <RuntimeRequirements OS="Win64" Platform="NAVMAN|NAVSIM" SeriesMin="Nw23" SeriesMax="Nw23" />
+    <ComponentEntry AppName="Navisworks MCP" AppType="ManagedPlugin" ModuleName="./Contents/v23/NavisworksMcp.Plugin.dll" />
+  </Components>
+
+  <Components Description="Navisworks 2027">
+    <RuntimeRequirements OS="Win64" Platform="NAVMAN|NAVSIM" SeriesMin="Nw24" SeriesMax="Nw24" />
+    <ComponentEntry AppName="Navisworks MCP" AppType="ManagedPlugin" ModuleName="./Contents/v24/NavisworksMcp.Plugin.dll" />
+  </Components>
+</ApplicationPackage>

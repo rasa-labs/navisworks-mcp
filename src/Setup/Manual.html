@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navisworks MCP Manual</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1d2329; --muted: #5b6570; --line: #dde2e7; --soft: #f4f6f8;
+    --accent: #00838f; --warn-bg: #fff6e5; --warn-line: #f0c36d; --code-bg: #eef1f4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16191d; --fg: #e4e8ec; --muted: #9aa5b0; --line: #2e353c; --soft: #1e2227;
+            --accent: #4dd0e1; --warn-bg: #2e2717; --warn-line: #8a6d2a; --code-bg: #252a30; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  h2 { font-size: 20px; margin: 40px 0 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 24px 0 6px; }
+  p, li { max-width: 72ch; }
+  .lead { color: var(--muted); margin-top: 0; }
+  a { color: var(--accent); }
+  code, kbd { font-family: Consolas, "Cascadia Mono", monospace; font-size: 13px;
+              background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); padding: 12px 14px; border-radius: 6px; overflow-x: auto; }
+  pre code { padding: 0; background: none; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { background: var(--soft); font-weight: 600; }
+  td:first-child { white-space: nowrap; font-weight: 600; }
+  .note { background: var(--warn-bg); border-left: 4px solid var(--warn-line); padding: 10px 14px; border-radius: 4px; }
+  nav ol { columns: 2; column-gap: 32px; padding-left: 20px; }
+  .panel { color: var(--muted); font-weight: 400; }
+  @media (max-width: 600px) { nav ol { columns: 1; } td:first-child { white-space: normal; } }
+  @media print { h2 { break-after: avoid; } table, pre { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Navisworks MCP</h1>
+<p class="lead">User manual: install, connect an AI assistant, and what every button on the <b>AI / MCP</b> ribbon tab does.</p>
+
+<nav>
+<ol>
+  <li><a href="#what">What it does</a></li>
+  <li><a href="#requirements">Requirements</a></li>
+  <li><a href="#install">Install and uninstall</a></li>
+  <li><a href="#local">Connect an AI client on this PC</a></li>
+  <li><a href="#ribbon">The AI / MCP ribbon tab</a></li>
+  <li><a href="#settings">Settings</a></li>
+  <li><a href="#permissions">Permissions</a></li>
+  <li><a href="#remote">Connect a remote AI client</a></li>
+  <li><a href="#using">Working with the AI</a></li>
+  <li><a href="#privacy">Privacy and security</a></li>
+  <li><a href="#trouble">Troubleshooting</a></li>
+  <li><a href="#files">Files on your PC</a></li>
+</ol>
+</nav>
+
+<h2 id="what">1. What it does</h2>
+<p>Navisworks MCP lets an AI assistant work with the model you have open in Autodesk Navisworks Manage or Simulate. It uses the
+<a href="https://modelcontextprotocol.io">Model Context Protocol</a> (MCP), an open standard that AI clients use to call tools.</p>
+<p>With it, the assistant can, among other things:</p>
+<ul>
+  <li>read the model: models, properties, selection and search sets, viewpoints, TimeLiner tasks;</li>
+  <li>find items by property, then select, hide, isolate, color or zoom to them;</li>
+  <li>run clash tests, summarize and filter results, set status and assignee, export a CSV report;</li>
+  <li>take a screenshot of the current view;</li>
+  <li>create selection sets, search sets, clash tests and viewpoints; open, append and save files.</li>
+</ul>
+<p>It has two parts: a <b>plugin</b> inside Navisworks (the <b>AI / MCP</b> ribbon tab) and an <b>MCP server</b> that the AI client talks to. The server passes each request to the plugin, which carries it out in Navisworks. Every request is shown in the Activity panel.</p>
+
+<h2 id="requirements">2. Requirements</h2>
+<ul>
+  <li>Windows 10 or 11, 64-bit.</li>
+  <li>Autodesk Navisworks Manage or Simulate <b>2026</b> or <b>2027</b>.</li>
+  <li><b>ASP.NET Core Runtime 8 (x64)</b>. Check in a command prompt with <code>dotnet --list-runtimes</code> and look for
+      <code>Microsoft.AspNetCore.App 8.</code>. If it is missing, install it with
+      <code>winget install Microsoft.DotNet.AspNetCore.8</code> or download <i>ASP.NET Core Runtime 8 – Windows x64</i> from
+      <a href="https://dotnet.microsoft.com/download/dotnet/8.0">dotnet.microsoft.com</a>.</li>
+  <li>An MCP-capable AI client, for example GitHub Copilot (VS Code, Visual Studio 2022 17.14+, Copilot CLI) or Claude Code.</li>
+</ul>
+
+<h2 id="install">3. Install and uninstall</h2>
+<h3>Install</h3>
+<ol>
+  <li>Close Navisworks.</li>
+  <li>Unzip the whole download into a folder (right-click &gt; <i>Extract All</i>).</li>
+  <li>Double-click <b>Install.cmd</b> in that folder.</li>
+</ol>
+<p>No administrator rights are needed; everything is installed for your Windows user only. The setup:</p>
+<ul>
+  <li>checks that Navisworks is closed and that the ASP.NET Core Runtime 8 is present;</li>
+  <li>stops a running copy of the MCP server first, if an AI client has one open;</li>
+  <li>copies the plugin to <code>%APPDATA%\Autodesk\ApplicationPlugins\NavisworksMcp.bundle</code>;</li>
+  <li>adds a server named <b>navisworks</b> to every supported AI client it finds (VS Code, Visual Studio, Copilot CLI, Claude Code).
+      Each changed config file is backed up next to it as <code>*.bak</code>.</li>
+</ul>
+<p>Running the setup again updates to the new version. It is safe to repeat.</p>
+<p class="note">There is no <code>.exe</code> on purpose. Managed PCs often block new, unsigned programs. <code>Install.cmd</code> runs the setup with Microsoft's <code>dotnet.exe</code> instead, and the MCP server runs the same way.</p>
+
+<h3>Setup options</h3>
+<p>From a command prompt in the unzipped folder:</p>
+<table>
+  <tr><th>Command</th><th>Effect</th></tr>
+  <tr><td><code>Install.cmd /clients:vscode,claude</code></td><td>Register only these clients. Choose from <code>vscode</code>, <code>visualstudio</code>, <code>copilotcli</code>, <code>claude</code>.</td></tr>
+  <tr><td><code>Install.cmd /clients:none</code></td><td>Install the plugin only; register no client.</td></tr>
+  <tr><td><code>Install.cmd /quiet</code></td><td>No questions and no "press any key" (for scripts).</td></tr>
+  <tr><td><code>Install.cmd /?</code></td><td>Show help.</td></tr>
+</table>
+
+<h3>Uninstall</h3>
+<p>Close Navisworks and double-click <b>Uninstall.cmd</b>. This removes the plugin and the <b>navisworks</b> entry from the AI clients.
+Your settings and API key stay in <code>%APPDATA%\NavisworksMcp</code>; delete that folder to remove them too.</p>
+
+<h2 id="local">4. Connect an AI client on this PC</h2>
+<p>AI clients on the same PC start their own copy of the MCP server and connect to Navisworks directly. Nothing has to be started in Navisworks.</p>
+<ol>
+  <li>Start Navisworks and open a model. The ribbon now has an <b>AI / MCP</b> tab.</li>
+  <li>Restart your AI client so it reads the new configuration.</li>
+  <li>Ask something, for example <i>"Get the clash summary"</i>.</li>
+</ol>
+<table>
+  <tr><th>Client</th><th>How to use it</th></tr>
+  <tr><td>VS Code (GitHub Copilot)</td><td>Open Copilot Chat, switch to <b>Agent</b> mode, click the tools icon and check that <b>navisworks</b> is enabled. Server control: <kbd>Ctrl+Shift+P</kbd> &gt; <i>MCP: List Servers</i> &gt; navisworks.</td></tr>
+  <tr><td>Visual Studio 2022</td><td>Open Copilot Chat in <b>Agent</b> mode and enable the <b>navisworks</b> tools.</td></tr>
+  <tr><td>Copilot CLI</td><td>Start a new session; the <b>navisworks</b> tools are available.</td></tr>
+  <tr><td>Claude Code</td><td>Start a new session; the <b>navisworks</b> server is registered for your user.</td></tr>
+</table>
+<h3>Other MCP clients</h3>
+<p>Any client that can start a local (stdio) MCP server can use it. Point it at:</p>
+<pre><code>command:  C:\Program Files\dotnet\dotnet.exe
+args:     %APPDATA%\Autodesk\ApplicationPlugins\NavisworksMcp.bundle\Contents\Server\NavisworksMcp.Server.dll --stdio</code></pre>
+<p>For example, in a VS Code <code>mcp.json</code> (replace <code>&lt;you&gt;</code> with your Windows user name):</p>
+<pre><code>{ "servers": { "navisworks": {
+    "type": "stdio",
+    "command": "C:\\Program Files\\dotnet\\dotnet.exe",
+    "args": ["C:\\Users\\&lt;you&gt;\\AppData\\Roaming\\Autodesk\\ApplicationPlugins\\NavisworksMcp.bundle\\Contents\\Server\\NavisworksMcp.Server.dll", "--stdio"] } } }</code></pre>
+
+<h2 id="ribbon">5. The AI / MCP ribbon tab</h2>
+<p>The tab has three panels. Hover a button in Navisworks for a short tooltip.</p>
+<table>
+  <tr><th>Button</th><th>What it does</th></tr>
+  <tr><td>Allow Local <span class="panel">· Local Clients</span></td>
+      <td>Accept requests from AI clients on this PC. This is the default every time Navisworks starts. Greyed out while local clients are allowed.</td></tr>
+  <tr><td>Block Local <span class="panel">· Local Clients</span></td>
+      <td>Refuse every request from AI clients on this PC until you click <b>Allow Local</b> or restart Navisworks. The client gets an error that says local clients are blocked; refused requests also show in Activity.
+          The client may still show the <b>navisworks</b> server as running, because that process belongs to the client. Stop it in the client to disconnect completely. Remote clients are not affected.</td></tr>
+  <tr><td>Start <span class="panel">· Remote Clients</span></td>
+      <td>Start the MCP HTTP server for remote clients on <code>http://127.0.0.1:&lt;port&gt;/mcp</code> and, if a tunnel id is set in Settings, the Dev Tunnel that makes it reachable over HTTPS. Then shows the Status. Not needed for clients on this PC.</td></tr>
+  <tr><td>Stop <span class="panel">· Remote Clients</span></td>
+      <td>Stop the HTTP server and the Dev Tunnel. Remote clients lose access immediately. Clients on this PC keep working; use <b>Block Local</b> for those.</td></tr>
+  <tr><td>Copy URL <span class="panel">· Remote Clients</span></td>
+      <td>Copy the MCP server URL to the clipboard: the public tunnel URL (<code>https://…devtunnels.ms/mcp</code>) when the tunnel runs, otherwise the local URL. Enter it in the remote client.</td></tr>
+  <tr><td>Copy API Key <span class="panel">· Remote Clients</span></td>
+      <td>Copy the API key to the clipboard. Remote clients must send it in the HTTP header <code>X-API-Key</code> (or as <code>Authorization: Bearer &lt;key&gt;</code>).</td></tr>
+  <tr><td>Status <span class="panel">· MCP</span></td>
+      <td>Show the Navisworks and plugin version, whether local clients are allowed or blocked, the listener, the number of connected servers, the HTTP server and tunnel state, the MCP URL, the permissions, the time of the last tool call and the last error.</td></tr>
+  <tr><td>Activity <span class="panel">· MCP</span></td>
+      <td>Open a dockable panel that lists every AI request in this session: time, client (local or remote), command, duration and details such as errors. Use it to see exactly what the AI did.</td></tr>
+  <tr><td>Settings <span class="panel">· MCP</span></td>
+      <td>Open the settings dialog: port, API key, Dev Tunnel, permissions. See <a href="#settings">Settings</a>.</td></tr>
+  <tr><td>Help <span class="panel">· MCP</span></td>
+      <td>Open this manual.</td></tr>
+</table>
+
+<h2 id="settings">6. Settings</h2>
+<p><b>AI / MCP &gt; Settings</b>. Changes are saved for your Windows user and apply to every Navisworks version.</p>
+<table>
+  <tr><th>Setting</th><th>Meaning</th></tr>
+  <tr><td>Port</td><td>Local port of the HTTP server for remote clients. Default <code>5310</code>. Restart the server (Stop, Start) after changing it.</td></tr>
+  <tr><td>API key</td><td>Secret that remote clients must send. Generated on first use. <b>Show</b> reveals it; <b>Regenerate</b> makes a new one, and remote clients using the old key stop working.</td></tr>
+  <tr><td>Start HTTP server automatically</td><td>Start the remote server every time Navisworks starts, so you don't have to click <b>Start</b>.</td></tr>
+  <tr><td>Tunnel id</td><td>Name of a Dev Tunnel you created (see <a href="#remote">Connect a remote AI client</a>). Empty means the server is only reachable on this PC.</td></tr>
+  <tr><td>devtunnel.exe</td><td>Full path to <code>devtunnel.exe</code>, only needed if it is not on the PATH.</td></tr>
+  <tr><td>Local clients (this PC)</td><td>Permission level for AI clients on this PC. Default <b>Modify</b>.</td></tr>
+  <tr><td>Remote clients (HTTP)</td><td>Permission level for remote clients. Default <b>Interact</b>.</td></tr>
+  <tr><td>Allow code execution for local clients</td><td>Let local clients run their own C# code inside Navisworks. Off by default.</td></tr>
+  <tr><td>Allow code execution for remote clients</td><td>The same for remote clients. Off by default and not recommended.</td></tr>
+  <tr><td>Server DLL</td><td>Advanced: a different <code>NavisworksMcp.Server.dll</code> to start. Leave empty to use the installed one.</td></tr>
+</table>
+
+<h2 id="permissions">7. Permissions</h2>
+<p>Each level includes the ones above it. Local and remote clients have separate levels.</p>
+<table>
+  <tr><th>Level</th><th>Allows</th></tr>
+  <tr><td>Read</td><td>Query models, properties, sets, viewpoints, TimeLiner tasks and clash results; screenshots; CSV clash report.</td></tr>
+  <tr><td>Interact</td><td>+ select, hide, isolate, color and zoom; go to a viewpoint; run clash tests.</td></tr>
+  <tr><td>Modify</td><td>+ create selection/search sets, clash tests and viewpoints; change clash status and assignee; open, append, save and publish files.</td></tr>
+  <tr><td>Code</td><td>Run C# code inside Navisworks (<code>execute_navisworks_code</code>). A separate switch, off by default. Only enable it if you trust the client: code can do anything Navisworks can.</td></tr>
+</table>
+<p>When a request needs a higher level, the AI gets a clear error and the attempt shows in Activity. Raise the level in Settings if you want to allow it.</p>
+
+<h2 id="remote">8. Connect a remote AI client</h2>
+<p>Cloud-based assistants (for example an agent in Microsoft Copilot Studio) cannot start a program on your PC. They connect over HTTPS to the HTTP server that Navisworks starts. A Microsoft <b>Dev Tunnel</b> gives that server a secure public URL; the server itself only listens on <code>127.0.0.1</code>.</p>
+<h3>One-time setup</h3>
+<pre><code>winget install Microsoft.devtunnel
+devtunnel user login
+devtunnel create nw-mcp
+devtunnel port create nw-mcp -p 5310</code></pre>
+<p>Any tunnel name works; use the same name in the next step.</p>
+<h3>Each session</h3>
+<ol>
+  <li><b>AI / MCP &gt; Settings</b>: set <i>Tunnel id</i> to <code>nw-mcp</code>, choose the permission for remote clients, <b>Save</b>.</li>
+  <li><b>AI / MCP &gt; Start</b>. The Status dialog shows the public URL.</li>
+  <li><b>Copy URL</b> and <b>Copy API Key</b>, and enter both in the remote client:
+    <ul>
+      <li>Server URL: the copied URL (ends in <code>/mcp</code>), transport <i>Streamable HTTP</i>.</li>
+      <li>Authentication: API key, sent as a <b>header</b> named <code>X-API-Key</code>, value: the copied key.</li>
+    </ul>
+  </li>
+  <li>Ask the agent something and watch the calls in <b>Activity</b>.</li>
+</ol>
+<p>Navisworks must be running, with the server started, whenever the remote client uses it. Click <b>Stop</b> when you are done.</p>
+
+<h2 id="using">9. Working with the AI</h2>
+<h3>Example requests</h3>
+<ul>
+  <li>"Which models are loaded, and in which units?"</li>
+  <li>"How many open clashes are there per clash test?"</li>
+  <li>"Run all clash tests, color the clashing items red and show me a screenshot."</li>
+  <li>"Find all doors on level 2 and save them as a selection set."</li>
+  <li>"Zoom to the five deepest clashes of the first test and set them to Active."</li>
+  <li>"Export the open clashes of all tests to a CSV report."</li>
+</ul>
+<h3>Your own rules and workflows</h3>
+<p>The tools are deliberately general: they do not contain company or project standards. Describe your own conventions to the AI instead, for example how clashes should be prioritized and grouped, which property holds your classification code, or how sets and viewpoints should be named. The AI then combines the tools to apply them. Ask it to show a preview before it changes anything, and check the result in Activity.</p>
+<p>If your rules need more than the standard tools, a local client with the <b>Code</b> permission can run C# against the Navisworks API. Enable that only for a client you trust.</p>
+<h3>Good to know</h3>
+<ul>
+  <li>Item ids are only valid until the model is reloaded; the AI looks them up again when needed.</li>
+  <li>Lengths, coordinates and clash distances are in the document units.</li>
+  <li>Long tasks (running clash tests, opening large files) continue in the background; the AI checks on them until they finish.</li>
+  <li>Colors and hidden items stay for the session. Ask the AI to reset colors or unhide all, or use the Navisworks commands.</li>
+  <li>With several Navisworks windows open (for example 2026 and 2027), the AI can list them and pick one.</li>
+</ul>
+
+<h2 id="privacy">10. Privacy and security</h2>
+<ul>
+  <li>Model data that the AI reads (names, properties, screenshots) is sent to the AI service you use. Check that this is allowed for your project.</li>
+  <li>The connection between the server and Navisworks is a named pipe that only your Windows user can open.</li>
+  <li>The HTTP server only listens on this PC (<code>127.0.0.1</code>). From outside, the Dev Tunnel is the only way in, and every request needs the API key.</li>
+  <li>Keep the API key secret. If it may have leaked, <b>Regenerate</b> it in Settings.</li>
+  <li>Use <b>Block Local</b> and <b>Stop</b> to cut off clients at any time.</li>
+</ul>
+
+<h2 id="trouble">11. Troubleshooting</h2>
+<table>
+  <tr><th>Problem</th><th>What to do</th></tr>
+  <tr><td>"Navisworks is not running, or the plugin is not loaded"</td>
+      <td>Start Navisworks. If it runs but the <b>AI / MCP</b> tab is missing, close Navisworks and run <b>Install.cmd</b> again.</td></tr>
+  <tr><td>"Local AI clients are blocked"</td><td>Click <b>AI / MCP &gt; Allow Local</b>.</td></tr>
+  <tr><td>"Not allowed: … needs permission …"</td><td>Raise the permission in <b>AI / MCP &gt; Settings</b>.</td></tr>
+  <tr><td>The client does not list the navisworks tools</td>
+      <td>Restart the client. In VS Code: <kbd>Ctrl+Shift+P</kbd> &gt; <i>MCP: List Servers</i> &gt; navisworks &gt; <i>Show Output</i>. A message about a missing framework means the ASP.NET Core Runtime 8 is not installed.</td></tr>
+  <tr><td>Install.cmd stops because files are in use</td>
+      <td>Close Navisworks and the AI clients (VS Code, Visual Studio, Claude Code), then run it again.</td></tr>
+  <tr><td>Start shows no public URL</td>
+      <td>Check the Tunnel id in Settings, that <code>devtunnel user login</code> was done, and the tunnel log (see <a href="#files">Files</a>).</td></tr>
+  <tr><td>Navisworks did not respond in time</td>
+      <td>Navisworks may be busy or showing a dialog. Close the dialog; the request may still complete.</td></tr>
+</table>
+
+<h2 id="files">12. Files on your PC</h2>
+<table>
+  <tr><th>Location</th><th>Content</th></tr>
+  <tr><td><code>%APPDATA%\Autodesk\ApplicationPlugins\NavisworksMcp.bundle</code></td><td>The installed plugin and MCP server.</td></tr>
+  <tr><td><code>%APPDATA%\NavisworksMcp\settings.json</code></td><td>Settings, including the API key.</td></tr>
+  <tr><td><code>%LOCALAPPDATA%\NavisworksMcp\output</code></td><td>Screenshots and clash reports.</td></tr>
+  <tr><td><code>%LOCALAPPDATA%\NavisworksMcp\logs</code></td><td>Activity log, HTTP server log, Dev Tunnel log.</td></tr>
+  <tr><td><code>%LOCALAPPDATA%\NavisworksMcp\instances</code></td><td>One small file per running Navisworks, so the server can find it.</td></tr>
+</table>
+
+</main>
+</body>
+</html>

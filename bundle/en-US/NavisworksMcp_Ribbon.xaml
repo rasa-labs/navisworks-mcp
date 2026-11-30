@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RibbonControl
+    x:Uid="NavisworksMcpRibbon"
+    xmlns="clr-namespace:Autodesk.Windows;assembly=AdWindows"
+    xmlns:wpf="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:adwi="clr-namespace:Autodesk.Internal.Windows;assembly=AdWindows"
+    xmlns:system="clr-namespace:System;assembly=mscorlib"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:Autodesk.Navisworks.Gui.Roamer.AIRLook;assembly=navisworks.gui.roamer">
+
+    <RibbonTab Id="ID_NWMCP_TAB" Title="AI / MCP">
+
+        <RibbonPanel x:Uid="NwMcp_LocalPanel">
+            <RibbonPanelSource x:Uid="NwMcp_LocalPanelSource" Title="Local Clients">
+                <local:NWRibbonButton x:Uid="NwMcp_AllowLocal" Id="ID_NWMCP_ALLOWLOCAL" Size="Large" ShowText="True"
+                    Text="Allow Local" Orientation="Vertical" LargeImage="Images/Allow_32.png" Image="Images/Allow_16.png"/>
+                <local:NWRibbonButton x:Uid="NwMcp_BlockLocal" Id="ID_NWMCP_BLOCKLOCAL" Size="Large" ShowText="True"
+                    Text="Block Local" Orientation="Vertical" LargeImage="Images/Block_32.png" Image="Images/Block_16.png"/>
+            </RibbonPanelSource>
+        </RibbonPanel>
+
+        <RibbonPanel x:Uid="NwMcp_ServerPanel">
+            <RibbonPanelSource x:Uid="NwMcp_ServerPanelSource" Title="Remote Clients">
+                <local:NWRibbonButton x:Uid="NwMcp_Start" Id="ID_NWMCP_START" Size="Large" ShowText="True"
+                    Text="Start" Orientation="Vertical" LargeImage="Images/Start_32.png" Image="Images/Start_16.png"/>
+                <local:NWRibbonButton x:Uid="NwMcp_Stop" Id="ID_NWMCP_STOP" Size="Large" ShowText="True"
+                    Text="Stop" Orientation="Vertical" LargeImage="Images/Stop_32.png" Image="Images/Stop_16.png"/>
+                <RibbonRowPanel x:Uid="NwMcp_CopyRow">
+                    <local:NWRibbonButton x:Uid="NwMcp_CopyUrl" Id="ID_NWMCP_COPYURL" Size="Standard" ShowText="True"
+                        Text="Copy URL" Orientation="Horizontal" Image="Images/Copy_16.png" LargeImage="Images/Copy_32.png"/>
+                    <RibbonRowBreak x:Uid="NwMcp_CopyRowBreak"/>
+                    <local:NWRibbonButton x:Uid="NwMcp_CopyKey" Id="ID_NWMCP_COPYKEY" Size="Standard" ShowText="True"
+                        Text="Copy API Key" Orientation="Horizontal" Image="Images/Key_16.png" LargeImage="Images/Key_32.png"/>
+                </RibbonRowPanel>
+            </RibbonPanelSource>
+        </RibbonPanel>
+
+        <RibbonPanel x:Uid="NwMcp_InfoPanel">
+            <RibbonPanelSource x:Uid="NwMcp_InfoPanelSource" Title="MCP">
+                <local:NWRibbonButton x:Uid="NwMcp_Status" Id="ID_NWMCP_STATUS" Size="Large" ShowText="True"
+                    Text="Status" Orientation="Vertical" LargeImage="Images/Status_32.png" Image="Images/Status_16.png"/>
+                <local:NWRibbonButton x:Uid="NwMcp_Activity" Id="ID_NWMCP_ACTIVITY" Size="Large" ShowText="True"
+                    Text="Activity" Orientation="Vertical" LargeImage="Images/Activity_32.png" Image="Images/Activity_16.png"/>
+                <local:NWRibbonButton x:Uid="NwMcp_Settings" Id="ID_NWMCP_SETTINGS" Size="Large" ShowText="True"
+                    Text="Settings" Orientation="Vertical" LargeImage="Images/Settings_32.png" Image="Images/Settings_16.png"/>
+                <local:NWRibbonButton x:Uid="NwMcp_Help" Id="ID_NWMCP_HELP" Size="Large" ShowText="True"
+                    Text="Help" Orientation="Vertical" LargeImage="Images/Help_32.png" Image="Images/Help_16.png"/>
+            </RibbonPanelSource>
+        </RibbonPanel>
+
+    </RibbonTab>
+</RibbonControl>

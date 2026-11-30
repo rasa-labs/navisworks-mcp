@@ -1,0 +1,50 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{7EA5D133-0CB2-44F4-8311-72E9EA565618}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NavisworksMcp.Plugin", "src\Plugin\NavisworksMcp.Plugin.csproj", "{850C1402-C80E-451C-A1D0-BA448A7DAC7A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NavisworksMcp.Server", "src\Server\NavisworksMcp.Server.csproj", "{6C7F06D3-D754-4D57-8C4F-326A056E5309}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{45F39E08-E558-433B-86B5-A44B9FF98F27}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NavisworksMcp.Tests", "tests\NavisworksMcp.Tests\NavisworksMcp.Tests.csproj", "{55BEB6AC-AB0C-4F74-A104-EE4750F65FF8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NavisworksMcp.Setup", "src\Setup\NavisworksMcp.Setup.csproj", "{D1184103-16BB-49A6-9EF9-9F82B429B826}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{850C1402-C80E-451C-A1D0-BA448A7DAC7A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{850C1402-C80E-451C-A1D0-BA448A7DAC7A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{850C1402-C80E-451C-A1D0-BA448A7DAC7A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{850C1402-C80E-451C-A1D0-BA448A7DAC7A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6C7F06D3-D754-4D57-8C4F-326A056E5309}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6C7F06D3-D754-4D57-8C4F-326A056E5309}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6C7F06D3-D754-4D57-8C4F-326A056E5309}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6C7F06D3-D754-4D57-8C4F-326A056E5309}.Release|Any CPU.Build.0 = Release|Any CPU
+		{55BEB6AC-AB0C-4F74-A104-EE4750F65FF8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{55BEB6AC-AB0C-4F74-A104-EE4750F65FF8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{55BEB6AC-AB0C-4F74-A104-EE4750F65FF8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{55BEB6AC-AB0C-4F74-A104-EE4750F65FF8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D1184103-16BB-49A6-9EF9-9F82B429B826}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D1184103-16BB-49A6-9EF9-9F82B429B826}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D1184103-16BB-49A6-9EF9-9F82B429B826}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D1184103-16BB-49A6-9EF9-9F82B429B826}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{850C1402-C80E-451C-A1D0-BA448A7DAC7A} = {7EA5D133-0CB2-44F4-8311-72E9EA565618}
+		{6C7F06D3-D754-4D57-8C4F-326A056E5309} = {7EA5D133-0CB2-44F4-8311-72E9EA565618}
+		{55BEB6AC-AB0C-4F74-A104-EE4750F65FF8} = {45F39E08-E558-433B-86B5-A44B9FF98F27}
+		{D1184103-16BB-49A6-9EF9-9F82B429B826} = {7EA5D133-0CB2-44F4-8311-72E9EA565618}
+	EndGlobalSection
+EndGlobal

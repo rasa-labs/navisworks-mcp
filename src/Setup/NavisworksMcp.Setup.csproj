@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Installer, started by Install.cmd as "dotnet NavisworksMcp.Setup.dll".
+    No .exe on purpose: Defender ASR rules on managed PCs ("block executable files unless they meet a prevalence, age,
+    or trusted list criterion") block new unsigned .exe files; dotnet.exe from Program Files is allowed.
+    Reads ..\NavisworksMcp.bundle.zip, which build.ps1 puts next to the setup folder in artifacts\release.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>NavisworksMcp.Setup</AssemblyName>
+    <RootNamespace>NavisworksMcp.Setup</RootNamespace>
+    <Version>0.1.0</Version>
+    <Product>Navisworks MCP</Product>
+    <Description>Installs the Navisworks MCP plugin and registers it with local AI clients</Description>
+    <UseAppHost>false</UseAppHost>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType>none</DebugType>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Management" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>
